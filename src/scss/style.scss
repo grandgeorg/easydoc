@@ -2827,6 +2827,7 @@ html[data-theme="light"] {
   code[class*=language-], pre[class*=language-] {
     font-size: 0.75rem !important;
     line-height: 20.3906px !important;
+    overflow-wrap: break-word !important;
     .line-numbers-rows {
       display: none !important;
     }
@@ -2851,7 +2852,7 @@ html[data-theme="light"] {
     code[class*=language-filetree],
     pre[class*=language-filetree] {
       color: #000000;
-      line-height: 1.25 !important;
+      line-height: 1.5 !important;
     }
   }
   hr.pbra {
