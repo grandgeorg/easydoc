@@ -1670,7 +1670,7 @@ body>.page:first-child {
       color: var(--cc-info-link);
     }
     &::before {
-      content: "ℹ️";
+      content: "\2139\FE0F"; // info icon
       display: inline-block;
       position: absolute;
       top: 0.25rem;
@@ -2851,6 +2851,7 @@ html[data-theme="light"] {
     code[class*=language-filetree],
     pre[class*=language-filetree] {
       color: #000000;
+      line-height: 1.25 !important;
     }
   }
   hr.pbra {
