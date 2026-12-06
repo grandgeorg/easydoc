@@ -1,5 +1,7 @@
 ---
 # General smoke page; page info with tags (e2e/page-info.spec.js).
+# The code block uses "export" so JS Extras adds a "module" keyword token
+# (token colors per theme, e2e/theme.spec.js).
 # "1. Digit heading" has an ID starting with a digit, as produced with an empty
 # EASYDOC_HEADING_ID_PREFIX (not a valid CSS selector; e2e/links.spec.js).
 lang: en
@@ -16,7 +18,7 @@ A small page used by the EasyDoc end-to-end tests.
 ## Code
 
 ```js
-const answer = 42;
+export const answer = 42;
 ```
 
 ## Container

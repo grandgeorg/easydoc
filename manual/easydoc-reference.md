@@ -1624,7 +1624,7 @@ EasyDoc uses [Prism](https://prismjs.com/) to highlight syntax in code blocks.
 
 + ✅ [Markup (HTML,XML etc.)](#cbe-html){.openIdInClosedDetails}
 + ✅ [CSS, CSS Extras](#cbe-css){.openIdInClosedDetails}
-+ ✅ [JavaScript](#cbe-js){.openIdInClosedDetails}
++ ✅ [JavaScript, JS Extras](#cbe-js){.openIdInClosedDetails}
 + ✅ [Apache Configuration](#cbe-apacheconf){.openIdInClosedDetails}
 + ✅ [Bash + Shell](#cbe-shell){.openIdInClosedDetails}
 + ✅ [Batch](#cbe-batch){.openIdInClosedDetails}

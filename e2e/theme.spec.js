@@ -32,4 +32,17 @@ test.describe("theme", () => {
     await expect(html).toHaveAttribute("data-theme", "light");
     await expect(page.locator(".cookie-consent-button")).toHaveCount(0);
   });
+
+  test("code token colors follow the theme", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("index.html");
+    const moduleKeyword = page.locator(".content pre code .token.keyword.module").first();
+    await expect(moduleKeyword).toHaveCSS("color", "rgb(197, 134, 192)");
+    await expect(page.locator(".content pre code .token.number").first())
+      .toHaveCSS("color", "rgb(181, 206, 168)");
+
+    await page.locator(".theme-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(moduleKeyword).toHaveCSS("color", "rgb(207, 34, 46)");
+  });
 });
