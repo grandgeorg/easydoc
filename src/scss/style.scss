@@ -266,6 +266,11 @@ code {
 a code {
   color: var(--clr-link);
 }
+td code,
+th code,
+li code {
+  overflow-wrap: anywhere;
+}
 // :not(pre)>code {
 //   // background-color: var(--clr-base-d300);
 //   // padding: 0.2rem 0.2rem;
