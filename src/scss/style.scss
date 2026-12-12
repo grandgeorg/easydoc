@@ -2001,7 +2001,8 @@ html[data-theme="light"] {
         cursor: pointer;
         &:hover {
           color: var(--clr-base-l500);
-          background: var(--clr-base-d600);
+          // background: var(--clr-base-d600);
+          background: var(--clr-base-mark-hover);
         }
       }
     }
@@ -2375,6 +2376,10 @@ html[data-theme="light"] {
 .dashboard-search {
   display: flex;
   margin: 1rem 0;
+  .filter-input {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+  }
 }
 
 .dashboard-clear,
@@ -2383,6 +2388,7 @@ html[data-theme="light"] {
   align-items: center;
   margin: 0 0 0 0.5rem;
   padding: 0.5rem;
+  font-size: 1.25rem;
   line-height: 1;
   color: var(--clr-base-l200);
   background-color: var(--clr-base-d550);
@@ -2391,15 +2397,17 @@ html[data-theme="light"] {
   cursor: pointer;
   &:hover {
     background-color: var(--clr-base-mark-hover);
+    border-color: var(--clr-base-d50);
   }
 }
 
 .dashboard-toggle-all.active {
   color: var(--clr-on-accent);
   background-color: var(--clr-base-mark-active);
-  border-color: var(--clr-base-mark-active);
+  border-color: var(--clr-base-d50);
   &:hover {
     background-color: var(--clr-base-mark-active);
+    border-color: var(--clr-base-l275);
   }
 }
 
@@ -2593,7 +2601,9 @@ html[data-theme="light"] {
   }
   .navbar-search-clear {
     margin-left: 0.35rem;
-    padding: 0.35rem;
+    // padding: 0.3rem;
+    padding: 0.4rem;
+    font-size: 1rem;
   }
 }
 
