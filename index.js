@@ -425,6 +425,8 @@ fs.readdir(docsDir, (err, files) => {
           includeLevel: tocIncludeLevel,
         });
       }
+      // set for every page so the option doesn't leak into the next one
+      md.set({ breaks: Boolean(fmData.attributes.breaks) });
       let toc = md.render("[[toc]]\n" + fmData.body);
       toc = toc.match(/<div class="table-of-contents">(.|\s)*?<\/div>/g)[0];
       let lang = fmData.attributes.lang ? fmData.attributes.lang : process.env.EASYDOC_LANG_FALLBACK;

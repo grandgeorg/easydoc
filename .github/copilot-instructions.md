@@ -115,7 +115,8 @@ Everything is configured through `EASYDOC_*` variables loaded via `dotenv` (see 
 commented template in `.env`). Global values are overridable **per page** through
 Markdown front matter (e.g. `title`, `lang`, `tags`, `tocIncludeLevel`, `disableToc`,
 `disableSiteNav`, `disableTagNavigator`, `disableNavigationBar`, `disableShowPageInfo`, `loadMermaid`, `disableFlowchart`,
-`loadVueJs`, `disableThemeOverrides`, `brandURL`/`brandName`/`brandSecondary`). When adding a new option, expose
+`loadVueJs`, `disableThemeOverrides`, `brandURL`/`brandName`/`brandSecondary`). Some options are front‑matter only
+(e.g. `breaks`, markdown-it's newline‑to‑`<br>`, default `false`). When adding a new option, expose
 it in `.env` (commented example), read it in `index.js`, and honor the front‑matter
 override where it makes sense.
 

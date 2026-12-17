@@ -188,6 +188,7 @@ tocIncludeLevel: [1, 2, 3, 4]
 # loadVueJs: true
 # loadMermaid: true
 # disableFlowchart: true
+# breaks: true # convert single line breaks in paragraphs into <br> (default: false)
 ---
 ```
 
