@@ -137,7 +137,8 @@ logs the password. Full details live in the `easydoc-deploy` skill
 - 2‑space indent, double‑quoted strings, semicolons, `camelCase`.
 - Markdown extensions live in `index.js`: custom containers (`tip`, `info`, `warning`,
   `danger`, `line`, `details`), a custom fenced‑code renderer (Prism‑friendly, puts
-  attributes on `<pre>`), Mermaid, TOC, anchors, footnotes, task lists, attrs, and the
+  attributes on `<pre>`), Mermaid, TOC, anchors, footnotes, task lists, attrs,
+  `==mark==` (`markdown-it-mark`, styled via `--clr-mark-bg`/`--clr-mark-text`), and the
   local `src/js/markdown-it-flowchart` plugin. Match these patterns when extending.
 - **Secrets never get committed.** `.env` may hold an SFTP password; keep it in
   `.gitignore` (and in `setup/_gitignore` for scaffolded projects).

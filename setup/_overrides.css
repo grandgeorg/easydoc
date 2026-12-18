@@ -34,6 +34,7 @@ html[data-theme=light] {
  *   --clr-base-l50 ... --clr-base-l500   lighter shades (text in dark theme)
  *   --clr-base-d50 ... --clr-base-d700   darker shades (backgrounds in dark theme)
  *   --clr-base-mark-active, --clr-base-mark-hover
+ *   --clr-mark-bg, --clr-mark-text       ==marked text== in pages
  *   --clr-on-accent
  */
 

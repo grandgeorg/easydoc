@@ -27,6 +27,10 @@ export const answer = 42;
 A tip container.
 :::
 
+## Marked text
+
+Some ==marked text==, but `==not in code==`.
+
 ## Test Links
 
 - [Link to no-tags page](no-tags.md)

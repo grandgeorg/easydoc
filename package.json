@@ -28,6 +28,7 @@
     "markdown-it-container": "^4.0.0",
     "markdown-it-deflist": "^4.0.0",
     "markdown-it-footnote": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
     "markdown-it-math": "^6.0.1",
     "markdown-it-table-of-contents": "^1.2.0",
     "markdown-it-task-lists": "^2.1.1",

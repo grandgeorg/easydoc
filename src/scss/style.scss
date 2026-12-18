@@ -70,6 +70,12 @@ $navbar-height: 42px;
   --clr-base-mark-active: #144389;
   --clr-base-mark-hover: #0f2f5e;
 
+  // ==highlighted text== (markdown-it-mark)
+  // --clr-mark-bg: #6b5900;
+  // --clr-mark-bg: #004ec2;
+  --clr-mark-bg: #003e99;
+  --clr-mark-text: #ffffff;
+
   --clr-base-sl-d500: #45484d;
   --clr-base-sl-d600: #2e3033;
 
@@ -149,6 +155,9 @@ html[data-theme="light"] {
 
   --clr-base-mark-active: #1d64d8;
   --clr-base-mark-hover: #dbe6fa;
+
+  --clr-mark-bg: #ffe97a;
+  --clr-mark-text: #000000;
 
   --clr-base-sl-d500: #b2b6ba;
   --clr-base-sl-d600: #ccced1;
@@ -266,6 +275,21 @@ code {
 a code {
   color: var(--clr-link);
 }
+
+mark {
+  color: var(--clr-mark-text);
+  background-color: var(--clr-mark-bg);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  code {
+    color: inherit;
+  }
+  a {
+    color: var(--clr-mark-text) !important;
+    text-decoration: underline !important;
+  }
+}
+
 td code,
 th code,
 li code {
@@ -1062,6 +1086,10 @@ body>.page:first-child {
     // border-bottom: 1px solid var(--clr-link);
     text-decoration: underline;
   }
+  a mark {
+    color: var(--clr-mark-text);
+    text-decoration: underline;
+  }
   h1 + hr {
     margin-top: 0.25rem;
   }
@@ -1096,6 +1124,10 @@ body>.page:first-child {
       outline: 0;
       text-decoration: none;
       border-bottom: 1px solid var(--clr-base-l200);
+    }
+    mark {
+      color: var(--clr-mark-text);
+      text-decoration: none;
     }
   }
 
@@ -2885,5 +2917,12 @@ html[data-theme="light"] {
   details {
     // page-break-inside: avoid;
     background-color: #ffffff;
+  }
+  // print the light highlight even when the dark theme is active
+  .page > .content mark {
+    color: #000000;
+    background-color: #ffe97a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

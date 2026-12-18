@@ -495,6 +495,37 @@ _This is italic text_
 ```
 :::
 
+:::details Marked text (highlight)
+==Marked text== is rendered as `<mark>` and highlighted like with a text marker.  
+Combine it with other emphasis: **==bold and marked==**, ==*marked and italic*==.  
+Add attributes with curly braces: ==marked with a class=={.my-mark}  
+Escape the markers to show them literally: \==not marked==  
+Inside inline code nothing is marked: `==not marked==`
+```markdown
+==Marked text== is rendered as `<mark>` and highlighted like with a text marker.  
+Combine it with other emphasis: **==bold and marked==**, ==*marked and italic*==.  
+Add attributes with curly braces: ==marked with a class=={.my-mark}  
+Escape the markers to show them literally: \==not marked==  
+Inside inline code nothing is marked: `==not marked==`
+```
+Provided by [markdown-it-mark](https://github.com/markdown-it/markdown-it-mark).
+The markers must touch the text: `a == b` stays as it is, but in plain text
+x\==1 and y\==2 would be marked from the first to the second `==` without the
+backslashes. Put such expressions into inline code (`x==1`) or escape them (`x\==1`).
+The highlight colors follow the theme and can be changed in `overrides.css` with the
+`--clr-mark-bg` and `--clr-mark-text` variables:
+```css
+html[data-theme=dark] {
+  --clr-mark-bg: #6b5900;
+  --clr-mark-text: #ffffff;
+}
+html[data-theme=light] {
+  --clr-mark-bg: #ffe97a;
+  --clr-mark-text: #000000;
+}
+```
+:::
+
 :::details Blockquotes
 > Blockquotes can also be nested...
 >> ...by using additional greater-than signs right next to each other...
