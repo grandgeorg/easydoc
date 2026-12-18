@@ -32,7 +32,7 @@
     "markdown-it-table-of-contents": "^1.2.0",
     "markdown-it-task-lists": "^2.1.1",
     "pug": "^3.0.4",
-    "ssh2-sftp-client": "^12.1.1",
+    "ssh2-sftp-client": "^13.0.1",
     "temml": "^0.14.0"
   },
   "devDependencies": {
@@ -41,7 +41,7 @@
     "express": "^5.2.1",
     "minisearch": "^7.2.0",
     "nodemon": "^3.1.14",
-    "sass": "^1.105.0",
+    "sass": "^2.1.0",
     "webpack": "^5.111.1",
     "webpack-cli": "^7.2.3"
   }
