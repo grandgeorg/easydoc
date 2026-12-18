@@ -77,9 +77,11 @@ $navbar-height: 42px;
   // --clr-mark-bg: #fff366;
   // --clr-mark-bg: #ffeb3b;
   // --clr-mark-bg: #d6a84c;
-  --clr-mark-bg: #e9b751;
-  // --clr-mark-text: #ffffff;
-  --clr-mark-text: #000000;
+  // --clr-mark-bg: #e9b751;
+  --clr-mark-bg: #4a42b9;
+  --clr-mark-text: #ffffff;
+  // --clr-mark-text: #000000;
+  --clr-mark-brd: #b7b4e4;
 
   --clr-base-sl-d500: #45484d;
   --clr-base-sl-d600: #2e3033;
@@ -163,6 +165,7 @@ html[data-theme="light"] {
 
   --clr-mark-bg: #ffe97a;
   --clr-mark-text: #000000;
+  --clr-mark-brd: #ddc85e;
 
   --clr-base-sl-d500: #b2b6ba;
   --clr-base-sl-d600: #ccced1;
@@ -279,20 +282,6 @@ code {
 }
 a code {
   color: var(--clr-link);
-}
-
-mark {
-  color: var(--clr-mark-text);
-  background-color: var(--clr-mark-bg);
-  padding: 0 0.15em;
-  border-radius: 2px;
-  code {
-    color: inherit;
-  }
-  a {
-    color: var(--clr-mark-text) !important;
-    text-decoration: underline !important;
-  }
 }
 
 td code,
@@ -1096,7 +1085,21 @@ body>.page:first-child {
     text-decoration: underline;
   }
   mark {
+    color: var(--clr-mark-text);
+    background-color: var(--clr-mark-bg);
+    // margin: -0.125em 0;
+    // padding: 0.125em 0.25em;
     padding: 0 0.25em;
+    border: 1px solid var(--clr-mark-brd);
+    border-radius: 6px;
+    font-size: 0.85em;
+    code {
+      color: inherit;
+    }
+    a {
+      color: var(--clr-mark-text) !important;
+      text-decoration: underline !important;
+    }
   }
   h1 + hr {
     margin-top: 0.25rem;
@@ -2593,16 +2596,28 @@ html[data-theme="light"] {
       color: var(--clr-on-accent);
       background-color: var(--clr-base-mark-active);
       border-radius: 2px;
+      text-decoration: none;
+      // margin: 0 -0.125em;
+      padding: 0 0.125em;
+      // border: 0;
+      border: 1px solid var(--clr-on-accent);
+      font-size: inherit;
     }
 
   }
 
 }
 
+.page>.content .dashboard-summary mark,
 .dashboard-summary mark {
   color: var(--clr-on-accent);
   background-color: var(--clr-base-mark-active);
   border-radius: 2px;
+  text-decoration: none;
+  // margin: 0 -0.125em;
+  padding: 0 0.125em;
+  border: 0;
+  font-size: inherit;
 }
 
 // navbar search (live input + results modal)
