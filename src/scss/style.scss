@@ -269,7 +269,8 @@ a code {
 td code,
 th code,
 li code {
-  overflow-wrap: anywhere;
+  // overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 // :not(pre)>code {
 //   // background-color: var(--clr-base-d300);
