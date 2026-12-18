@@ -73,8 +73,13 @@ $navbar-height: 42px;
   // ==highlighted text== (markdown-it-mark)
   // --clr-mark-bg: #6b5900;
   // --clr-mark-bg: #004ec2;
-  --clr-mark-bg: #003e99;
-  --clr-mark-text: #ffffff;
+  // --clr-mark-bg: #003e99;
+  // --clr-mark-bg: #fff366;
+  // --clr-mark-bg: #ffeb3b;
+  // --clr-mark-bg: #d6a84c;
+  --clr-mark-bg: #e9b751;
+  // --clr-mark-text: #ffffff;
+  --clr-mark-text: #000000;
 
   --clr-base-sl-d500: #45484d;
   --clr-base-sl-d600: #2e3033;
@@ -1089,6 +1094,9 @@ body>.page:first-child {
   a mark {
     color: var(--clr-mark-text);
     text-decoration: underline;
+  }
+  mark {
+    padding: 0 0.25em;
   }
   h1 + hr {
     margin-top: 0.25rem;
