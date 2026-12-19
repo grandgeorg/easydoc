@@ -223,6 +223,14 @@ md.renderer.rules.link_open = function (tokens, idx, options, env, slf) {
   return defaultRenderLinkOpen(tokens, idx, options, env, slf);
 };
 
+// Wrap tables so they can scroll horizontally on small screens (see style.scss).
+md.renderer.rules.table_open = function (tokens, idx, options, env, slf) {
+  return '<div class="table-scroll">\n' + slf.renderToken(tokens, idx, options);
+};
+md.renderer.rules.table_close = function (tokens, idx, options, env, slf) {
+  return slf.renderToken(tokens, idx, options) + "</div>\n";
+};
+
 // custom renderer for fenced code blocks
 // @see default render in node_modules/markdown-it/dist/markdown-it.js #L3093
 const defaultRenderFence = md.renderer.rules.fence;

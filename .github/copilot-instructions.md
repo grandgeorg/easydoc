@@ -139,7 +139,8 @@ logs the password. Full details live in the `easydoc-deploy` skill
   `danger`, `line`, `details`), a custom fenced‑code renderer (Prism‑friendly, puts
   attributes on `<pre>`), Mermaid, TOC, anchors, footnotes, task lists, attrs,
   `==mark==` (`markdown-it-mark`, styled via `--clr-mark-bg`/`--clr-mark-text`), and the
-  local `src/js/markdown-it-flowchart` plugin. Match these patterns when extending.
+  local `src/js/markdown-it-flowchart` plugin. Tables are wrapped in `.table-scroll`
+  (CSS-only horizontal scrolling at ≤640px). Match these patterns when extending.
 - **Secrets never get committed.** `.env` may hold an SFTP password; keep it in
   `.gitignore` (and in `setup/_gitignore` for scaffolded projects).
 - Prefer small, targeted edits. Don't refactor unrelated code or add dependencies

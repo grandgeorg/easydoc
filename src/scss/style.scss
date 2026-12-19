@@ -1552,6 +1552,28 @@ body>.page:first-child {
   border-bottom-right-radius: 6px;
 }
 
+// tables on small screens: scroll inside the content column.
+// Cells are capped, so short columns stay narrow, text wraps at a readable
+// width, and the table only scrolls if it is still too wide.
+@media screen and (max-width: 640px) {
+  .page > .content {
+    .table-scroll {
+      margin: 1em 0;
+      overflow-x: auto;
+      @include scrollbars(10px, var(--clr-base-sl-d600), var(--clr-base-sl-d500), var(--clr-base-d500), 7px, 3px);
+      > table {
+        width: max-content;
+        // max-width: 40rem;
+        margin: 0;
+      }
+      th,
+      td {
+        max-width: 310px;
+      }
+    }
+  }
+}
+
 // media min-width
 @media (min-width: 480px) {
   .page > .page-meta {
