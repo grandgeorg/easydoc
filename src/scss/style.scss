@@ -1563,11 +1563,11 @@ body>.page:first-child {
       @include scrollbars(10px, var(--clr-base-sl-d600), var(--clr-base-sl-d500), var(--clr-base-d500), 7px, 3px);
       > table {
         width: max-content;
-        // max-width: 40rem;
         margin: 0;
       }
       th,
       td {
+        min-width: 16ch;
         max-width: 310px;
       }
     }
