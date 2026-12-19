@@ -314,6 +314,7 @@ dt {
 code {
   color: var(--clr-code);
   font-family: $font-family-monospace;
+  overflow-wrap: anywhere;
 }
 a code {
   color: var(--clr-link);
@@ -322,8 +323,8 @@ a code {
 td code,
 th code,
 li code {
-  // overflow-wrap: anywhere;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  // overflow-wrap: break-word;
 }
 // :not(pre)>code {
 //   // background-color: var(--clr-base-d300);
@@ -1337,6 +1338,11 @@ body>.page:first-child {
   pre code {
     white-space: pre-wrap;
     // display: block;
+  }
+
+  code[class*="language-"],
+  pre[class*="language-"] {
+    overflow-wrap: normal;
   }
 
   .no-line-numbers code[class*="language-"],
