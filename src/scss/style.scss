@@ -78,10 +78,13 @@ $navbar-height: 42px;
   // --clr-mark-bg: #ffeb3b;
   // --clr-mark-bg: #d6a84c;
   // --clr-mark-bg: #e9b751;
-  --clr-mark-bg: #4a42b9;
+  // --clr-mark-bg: #4a42b9;
+  --clr-mark-bg: #3333cc;
   --clr-mark-text: #ffffff;
+  --clr-mark-shadow: 0 0 1px #ffffff;
   // --clr-mark-text: #000000;
-  --clr-mark-brd: #b7b4e4;
+  // --clr-mark-brd: #b7b4e4;
+  --clr-mark-brd: #9999ff;
 
   --clr-base-sl-d500: #45484d;
   --clr-base-sl-d600: #2e3033;
@@ -103,6 +106,21 @@ html[data-theme="dark"] {
   }
   .only-on-light {
     display: none !important;
+  }
+  mark {
+    &.tip {
+      --clr-mark-bg: #009933;
+      --clr-mark-brd: #66ff99;
+    }
+    &.warning {
+      --clr-mark-bg: #cc6600;
+      // --clr-mark-brd: #ffcc66;
+      --clr-mark-brd: #ff9933;
+    }
+    &.danger {
+      --clr-mark-bg: #ff3300;
+      --clr-mark-brd: #ff9966;
+    }
   }
 }
 
@@ -165,6 +183,7 @@ html[data-theme="light"] {
 
   --clr-mark-bg: #ffe97a;
   --clr-mark-text: #000000;
+  --clr-mark-shadow: 0 0 1px #000000;
   --clr-mark-brd: #ddc85e;
 
   --clr-base-sl-d500: #b2b6ba;
@@ -185,6 +204,20 @@ html[data-theme="light"] {
   }
   .only-on-light {
     display: block !important;
+  }
+  mark {
+    &.tip {
+      --clr-mark-bg: #99ffcc;
+      --clr-mark-brd: #33cc66;
+    }
+    &.warning {
+      --clr-mark-bg: #ffcc33;
+      --clr-mark-brd: #cc9900;
+    }
+    &.danger {
+      --clr-mark-bg: #ff9966;
+      --clr-mark-brd: #ff3300;
+    }
   }
 }
 
@@ -1087,6 +1120,7 @@ body>.page:first-child {
   mark {
     color: var(--clr-mark-text);
     background-color: var(--clr-mark-bg);
+    text-shadow: var(--clr-mark-shadow);
     // margin: -0.125em 0;
     // padding: 0.125em 0.25em;
     padding: 0 0.25em;
@@ -2597,6 +2631,7 @@ html[data-theme="light"] {
       background-color: var(--clr-base-mark-active);
       border-radius: 2px;
       text-decoration: none;
+      text-shadow: none;
       // margin: 0 -0.125em;
       padding: 0 0.125em;
       // border: 0;
