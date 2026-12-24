@@ -108,6 +108,21 @@ function envBool(name) {
   return String(process.env[name]).toLowerCase() === "true";
 }
 
+// "My Page.md" -> "pg-my-page": lowercase, diacritics stripped, whitespace to
+// hyphens, everything except [a-z0-9_-] removed.
+function pageClassName(file) {
+  const slug = path
+    .basename(file, path.extname(file))
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9_-]/g, "")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return "pg-" + (slug || "untitled");
+}
+
 const withFulltextSearch = envBool("EASYDOC_ENABLE_FULLTEXT_SEARCH");
 const generateAutoIndex = envBool("EASYDOC_GENERATE_AUTO_INDEX");
 const disablePagesNavigation = envBool("EASYDOC_DISABLE_PAGES_NAVIGATION");
@@ -535,6 +550,7 @@ fs.readdir(docsDir, (err, files) => {
           attributes: {
             title: title,
             lang: lang,
+            pageClass: pageClassName(file),
             mtime: getFromatedMtime(stats.mtime, lang),
             brandURL: fmData.attributes.brandURL ? fmData.attributes.brandURL : process.env.EASYDOC_BRAND_URL,
             brandName: fmData.attributes.brandName ? fmData.attributes.brandName : process.env.EASYDOC_BRAND_NAME,

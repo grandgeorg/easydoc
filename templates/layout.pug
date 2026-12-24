@@ -25,7 +25,7 @@ html(lang=attributes.lang)
     link(rel="icon", type="image/svg+xml", href="assets/img/icons/favicon.svg")
     link(rel="apple-touch-icon", sizes="192x192" href="assets/img/icons/favicon-192x192.png")
     link(rel="apple-touch-icon", sizes="512x512" href="assets/img/icons/favicon-512x512.png")
-  body
+  body(class=attributes.pageClass)
     if !attributes.disableNavigationBar
       .navbar(class=attributes.navbarClass)
         if !attributes.disableBrand
