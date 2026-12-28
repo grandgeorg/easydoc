@@ -800,6 +800,9 @@ body a.navbar__brand[href]:not([tabindex^="-"]):focus {
   // sitenav
   .sitenav {
     padding: 1.5rem 0;
+    &:first-child {
+      padding-top: 0;
+    }
     ul {
       list-style: none;
       padding: 0;
