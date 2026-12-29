@@ -41,9 +41,24 @@ the built `www/` directory. There is no opt-out for the build step.
 | `EASYDOC_DEPLOY_SFTP_PASSPHRASE` | no | Passphrase for the private key |
 | `EASYDOC_DEPLOY_SFTP_PASSWORD` | one of | Used only if no private key is provided |
 | `EASYDOC_DEPLOY_SFTP_LOCAL_DIR` | no | Directory to upload; defaults to `www` |
+| `EASYDOC_DEPLOY_SFTP_EXCLUDE` | no | Comma-separated files, folders and globs that are not uploaded, e.g. `internal.pdf, img/drafts, **/*.map`. See **Excluding files**. |
 | `EASYDOC_DEPLOY_SFTP_SEARCH_INDEX_REMOTE_PATH` | no | If set, upload `searchIndex.json` here. A value ending in `.json` is a full remote file path; otherwise it is a remote directory the file is placed into. Only uploaded when full-text search is enabled and the file exists. |
 
 Provide **either** a private key or a password. If both are set, the private key wins.
+
+### Excluding files
+
+`EASYDOC_DEPLOY_SFTP_EXCLUDE` entries are relative to `EASYDOC_DEPLOY_SFTP_LOCAL_DIR`,
+use `/` and are case-sensitive.
+
+- An entry that matches a folder excludes everything in it.
+- Globs use Node's `path.posix.matchesGlob`: `*.map` matches the top level only,
+  `**/*.map` matches at any depth. Wildcards skip dotfiles unless the pattern names the
+  dot (`**/.DS_Store`). Commas inside braces (`**/*.{map,txt}`) don't split the entry.
+- An entry that matches nothing logs a warning before the upload (likely a typo).
+- Excluded files that are already on the server stay there; remove them manually.
+- The separate `searchIndex.json` upload is not affected.
+- Don't exclude `meta.js` or `assets/`: the pages need them.
 
 ## Behavior
 

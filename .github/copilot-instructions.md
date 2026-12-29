@@ -124,7 +124,8 @@ override where it makes sense.
 
 `deploy.js` builds and then uploads. `EASYDOC_DEPLOY_TYPE` selects the strategy
 (`sftp` implemented; `rsync`/`ftp`/`local` are stubs). SFTP prefers a private key over a
-password, uploads `www/` with merge/overwrite (never deletes remote files), and never
+password, uploads `www/` with merge/overwrite (never deletes remote files), skips
+entries listed in `EASYDOC_DEPLOY_SFTP_EXCLUDE` (files, folders, globs), and never
 logs the password. Full details live in the `easydoc-deploy` skill
 (`.github/skills/easydoc-deploy/SKILL.md`).
 

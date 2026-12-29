@@ -48,6 +48,26 @@ switch (deployType) {
     fail('Unknown EASYDOC_DEPLOY_TYPE "' + deployType + '". Supported: sftp.');
 }
 
+// Splits at commas, except inside glob braces such as "*.{map,txt}".
+function parseExcludes(value) {
+  return String(value || "")
+    .split(/,(?![^{}]*\})/)
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) =>
+      path.posix.normalize(entry.replace(/\\/g, "/")).replace(/^\/+|\/+$/g, "")
+    )
+    .filter((entry) => entry && entry !== ".");
+}
+
+function matchesExclude(relativePath, pattern) {
+  return relativePath === pattern || path.posix.matchesGlob(relativePath, pattern);
+}
+
+function toRelativePosix(rootDir, filePath) {
+  return path.relative(rootDir, filePath).split(path.sep).join("/");
+}
+
 async function deploySftp() {
   const host = process.env.EASYDOC_DEPLOY_SFTP_HOST;
   const username = process.env.EASYDOC_DEPLOY_SFTP_USERNAME;
@@ -61,6 +81,7 @@ async function deploySftp() {
   const localDir = process.env.EASYDOC_DEPLOY_SFTP_LOCAL_DIR
     ? path.resolve(baseDir, process.env.EASYDOC_DEPLOY_SFTP_LOCAL_DIR)
     : distDir;
+  const excludes = parseExcludes(process.env.EASYDOC_DEPLOY_SFTP_EXCLUDE);
   const searchIndexRemotePath = process.env.EASYDOC_DEPLOY_SFTP_SEARCH_INDEX_REMOTE_PATH;
 
   // Validate required configuration.
@@ -76,6 +97,20 @@ async function deploySftp() {
   }
   if (!fs.existsSync(localDir)) {
     fail("Local directory to upload does not exist: " + localDir);
+  }
+
+  if (excludes.length > 0) {
+    console.log("[deploy] Excluding from upload: " + excludes.join(", "));
+    const localPaths = fs
+      .readdirSync(localDir, { recursive: true })
+      .map((entry) => entry.split(path.sep).join("/"));
+    for (const pattern of excludes) {
+      if (!localPaths.some((localPath) => matchesExclude(localPath, pattern))) {
+        console.warn(
+          '[deploy] EASYDOC_DEPLOY_SFTP_EXCLUDE entry "' + pattern + '" matches nothing in ' + localDir
+        );
+      }
+    }
   }
 
   const connectConfig = { host, port, username };
@@ -100,7 +135,13 @@ async function deploySftp() {
     await sftp.connect(connectConfig);
     console.log("[deploy] Uploading " + localDir + " -> " + remotePath + " ...");
     // Merge/overwrite: uploads and overwrites files, never deletes remote files.
-    await sftp.uploadDir(localDir, remotePath);
+    // The filter also runs for directories; rejecting one skips everything below it.
+    await sftp.uploadDir(localDir, remotePath, {
+      filter: (localPath) => {
+        const relativePath = toRelativePosix(localDir, localPath);
+        return !excludes.some((pattern) => matchesExclude(relativePath, pattern));
+      },
+    });
     console.log("[deploy] Upload complete.");
 
     // Optionally upload the full-text search index to a separate remote path.

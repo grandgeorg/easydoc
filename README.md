@@ -108,6 +108,8 @@ The deployment process will build your documentation and then upload it to the s
 
 For now the only supported deployment method is SFTP. You can configure the SFTP settings in the `.env` file.
 
+To keep files from being uploaded, list them in `EASYDOC_DEPLOY_SFTP_EXCLUDE` (comma-separated files, folders and globs, relative to the uploaded directory), e.g. `EASYDOC_DEPLOY_SFTP_EXCLUDE=internal.pdf, img/drafts, **/*.map`. Files that are already on the server are not deleted.
+
 Refer to EasyDoc's reference for detailed information on configuring deployment settings: [EasyDoc reference](https://grandgeorg.github.io/easydoc/easydoc-reference.html#codeblock-20.112).
 
 For search API integration, check the documentation for the [**Search API & Deployment**](https://grandgeorg.github.io/easydoc/easydoc-reference.html#t-search-api--deployment) settings in the [EasyDoc&nbsp;reference](https://grandgeorg.github.io/easydoc/easydoc-reference.html#t-search-api--deployment).
